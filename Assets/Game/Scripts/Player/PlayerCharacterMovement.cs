@@ -32,7 +32,16 @@ public class PlayerCharacterMovement : MonoBehaviour
 
 
     public bool IsSprint => _isSprint;
-    
+
+
+    public bool Enabled { get; private set; } = true;
+
+
+    public void SetEnabled(bool isEnabled)
+    {
+        Enabled = isEnabled;
+    }
+
 
     public void SetMoveDirection(Vector2 inputDirection)
     {
@@ -42,16 +51,21 @@ public class PlayerCharacterMovement : MonoBehaviour
     public void SetSprint(bool isSprint)
     {
         _isSprint = isSprint;
+
+        
     }
 
     
 
     public void Move()
     {
-        CalculateVelocityXZ();
-        CalculateVelocityY();
-        Vector3 velocity = new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z);
-        _characterController.Move(velocity * Time.deltaTime);
+        if (Enabled == true)
+        {
+            CalculateVelocityXZ();
+            CalculateVelocityY();
+            Vector3 velocity = new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z);
+            _characterController.Move(velocity * Time.deltaTime);
+        }
     }
 
     private void Awake()

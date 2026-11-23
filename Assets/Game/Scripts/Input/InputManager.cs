@@ -11,13 +11,25 @@ public class InputManager : MonoBehaviour, IPlayerActions
 
     public UnityEvent<bool> OnSprintInput;
 
+    public UnityEvent OnInterectInput;
+
+    public UnityEvent OnFlashlightInput;
+
     private GameInputAction _inputAction;
+
+    public void OnFlashlight(InputAction.CallbackContext context)
+    {
+        if(context.performed)
+        {
+            OnFlashlightInput?.Invoke(); 
+        }
+    }
 
     public void OnInteract(InputAction.CallbackContext context)
     {
         if(context.performed)
         {
-            Debug.Log("Interact");
+            OnInterectInput?.Invoke();  
         }
     }
 
@@ -47,7 +59,7 @@ public class InputManager : MonoBehaviour, IPlayerActions
         _inputAction.Player.SetCallbacks(this);
     }
 
-    
+
     
     void Start()
     {
