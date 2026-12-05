@@ -15,7 +15,7 @@ public class Flashlight : MonoBehaviour
     [SerializeField]
     private float _batteryDrainRate = 1;
 
-    private float _batteryLevel;
+    private float _batteryLevel; 
 
 
     public bool HasFlashligth => _owner.Inventory.CheckItem("Flashlight_001");
@@ -26,6 +26,7 @@ public class Flashlight : MonoBehaviour
     private void Awake()
     {
         _batteryLevel = _initialBatteryLevel;
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
     }
 
     public void UseFlashlight()
@@ -47,14 +48,18 @@ public class Flashlight : MonoBehaviour
     {
           _batteryLevel = _batteryLevel + batteryLevel;
         _batteryLevel = Mathf.Clamp(_batteryLevel, 0, _initialBatteryLevel);
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
+
     }
-    
+
 
     public void RefillBatteryLevel()
     {
-        _batteryLevel = _initialBatteryLevel;    
+        _batteryLevel = _initialBatteryLevel; 
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
+
     }
-      
+
 
     private void Update()
     {
@@ -81,6 +86,8 @@ public class Flashlight : MonoBehaviour
                 _batteryLevel = 0;
                 _light.enabled = false;
             }
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
+              
         }
     }
 }
