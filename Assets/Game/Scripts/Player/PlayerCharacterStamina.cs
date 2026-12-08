@@ -15,6 +15,9 @@ public class PlayerCharacterStamina : MonoBehaviour
     [SerializeField]
     private float _staminaRegenValue = 20;
 
+    [SerializeField]
+    private AudioSource _breathingAudio;
+
     private float _currentStamina;
 
 
@@ -78,6 +81,8 @@ public class PlayerCharacterStamina : MonoBehaviour
 
         // setstaminaUi dari stamina
         HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+
+        _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
     }
 
     private void Update()

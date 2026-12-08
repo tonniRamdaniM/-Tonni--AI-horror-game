@@ -28,6 +28,8 @@ public abstract class Door : MonoBehaviour, IInteractable
 
     public UnityEvent OnDoorClose;
 
+    public UnityEvent OnOpenLockedDoor;
+
     protected bool _isAnimating;
 
 
@@ -46,6 +48,10 @@ public abstract class Door : MonoBehaviour, IInteractable
             {
                 _isLocked = false;
                 Open();
+            }
+            else
+            {
+                OnOpenLockedDoor?.Invoke();
             }
         }
         else
