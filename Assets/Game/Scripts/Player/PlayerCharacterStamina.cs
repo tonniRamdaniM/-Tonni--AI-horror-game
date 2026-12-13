@@ -26,7 +26,15 @@ public class PlayerCharacterStamina : MonoBehaviour
     private bool _isWaitingRegenStamina;
 
 
-    private void Awake()
+    //private void Awake()
+    //{
+    //    _currentStamina = _maxStamina;
+    //    // SetStamina fill dari staminaUI
+
+    //    HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+    //}
+
+    private void Start()
     {
         _currentStamina = _maxStamina;
         // SetStamina fill dari staminaUI
