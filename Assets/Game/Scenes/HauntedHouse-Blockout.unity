@@ -4165,14 +4165,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8056366692752996453, guid: c492ba341be7f3146967a09a78fab025, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 18533978}
+      addedObject: {fileID: 18533981}
   m_SourcePrefab: {fileID: 100100000, guid: c492ba341be7f3146967a09a78fab025, type: 3}
 --- !u!1 &18533977 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8056366692752996453, guid: c492ba341be7f3146967a09a78fab025, type: 3}
   m_PrefabInstance: {fileID: 18533976}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &18533978
+--- !u!114 &18533981
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4181,15 +4181,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 18533977}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da2bfb0b9cd75fd46b1bd7c1bdae61aa, type: 3}
+  m_Script: {fileID: 11500000, guid: aedf38fb9190b1447865af05c9594104, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _data:
-    ID: battery_003
+    ID: battery_3
     Name: Battery
   OnItemPicked:
     m_PersistentCalls:
       m_Calls: []
+  _batteryLevel: 5
 --- !u!43 &18701872
 Mesh:
   m_ObjectHideFlags: 0
@@ -151231,7 +151232,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4779411201265450251, guid: c492ba341be7f3146967a09a78fab025, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.797
+      value: 3.249
       objectReference: {fileID: 0}
     - target: {fileID: 4779411201265450251, guid: c492ba341be7f3146967a09a78fab025, type: 3}
       propertyPath: m_LocalPosition.z
@@ -151279,14 +151280,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8056366692752996453, guid: c492ba341be7f3146967a09a78fab025, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 856539758}
+      addedObject: {fileID: 856539761}
   m_SourcePrefab: {fileID: 100100000, guid: c492ba341be7f3146967a09a78fab025, type: 3}
 --- !u!1 &856539757 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8056366692752996453, guid: c492ba341be7f3146967a09a78fab025, type: 3}
   m_PrefabInstance: {fileID: 856539756}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &856539758
+--- !u!114 &856539761
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -151295,7 +151296,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 856539757}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da2bfb0b9cd75fd46b1bd7c1bdae61aa, type: 3}
+  m_Script: {fileID: 11500000, guid: aedf38fb9190b1447865af05c9594104, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _data:
@@ -151304,6 +151305,7 @@ MonoBehaviour:
   OnItemPicked:
     m_PersistentCalls:
       m_Calls: []
+  _batteryLevel: 20
 --- !u!1001 &856820757
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -195584,6 +195586,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1.6
       objectReference: {fileID: 0}
+    - target: {fileID: 1042371867872340873, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.507
+      objectReference: {fileID: 0}
+    - target: {fileID: 1042371867872340873, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1102940120366438345, guid: 531bde32777b06946a3093f827802cce, type: 3}
       propertyPath: _input
       value: 
@@ -195639,6 +195649,30 @@ PrefabInstance:
     - target: {fileID: 6845632229664750670, guid: 531bde32777b06946a3093f827802cce, type: 3}
       propertyPath: _sprintSpeed
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6961442223116296512, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6961442223116296512, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_Range
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 6961442223116296512, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_Cookie
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6961442223116296512, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6961442223116296512, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6961442223116296512, guid: 531bde32777b06946a3093f827802cce, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7187314054765337662, guid: 531bde32777b06946a3093f827802cce, type: 3}
       propertyPath: m_Name

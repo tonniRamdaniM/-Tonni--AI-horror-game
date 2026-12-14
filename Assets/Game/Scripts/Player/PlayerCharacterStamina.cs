@@ -105,6 +105,4 @@ public class PlayerCharacterStamina : MonoBehaviour
         // menyembunyikan stamina bar
         HUDManager.Instance.StaminaUI.SetVisible(false);
     }    
-
-
 }
