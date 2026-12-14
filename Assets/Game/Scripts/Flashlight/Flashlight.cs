@@ -10,10 +10,15 @@ public class Flashlight : MonoBehaviour
     private PlayerCharacter _owner;
 
     [SerializeField]
-    private float _initialBatteryLevel = 100;
+    private float _initialBatteryLevel = 5;
+
 
     [SerializeField]
     private float _batteryDrainRate = 1;
+
+
+    private float _maxBatteryLevel = 100;
+
 
     private float _batteryLevel; 
 
@@ -26,7 +31,7 @@ public class Flashlight : MonoBehaviour
     private void Awake()
     {
         _batteryLevel = _initialBatteryLevel;
-        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _maxBatteryLevel);
     }
 
     public void UseFlashlight()
@@ -53,11 +58,10 @@ public class Flashlight : MonoBehaviour
     }
 
 
-    public void RefillBatteryLevel()
+    public void RefillBatteryLevel(float batteryLevel)
     {
-        _batteryLevel = _initialBatteryLevel; 
-        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
-
+        _batteryLevel = _batteryLevel + batteryLevel;
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _maxBatteryLevel);
     }
 
 
@@ -86,7 +90,7 @@ public class Flashlight : MonoBehaviour
                 _batteryLevel = 0;
                 _light.enabled = false;
             }
-            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _maxBatteryLevel);
               
         }
     }

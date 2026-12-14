@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using static GameInputAction;
 
 
+
 public class InputManager : MonoBehaviour, IPlayerActions
 {
 
@@ -16,6 +17,7 @@ public class InputManager : MonoBehaviour, IPlayerActions
     public UnityEvent OnFlashlightInput;
 
     private GameInputAction _inputAction;
+
 
     public void OnFlashlight(InputAction.CallbackContext context)
     {
